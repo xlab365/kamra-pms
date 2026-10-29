@@ -186,7 +186,7 @@ export default function InHouse() {
                   <th className="px-3 py-2.5">{t("Room")}</th>
                   <th className="hidden px-3 py-2.5 sm:table-cell">{t("Stay")}</th>
                   <th className="hidden px-3 py-2.5 md:table-cell">{t("Source")}</th>
-                  <th className="px-3 py-2.5 text-right">{t("Due")}</th>
+                 {/* <th className="px-3 py-2.5 text-right">{t("Due")}</th> */}
                   <th className="px-4 py-2.5 text-right">{t("Actions")}</th>
                 </tr>
               </thead>
@@ -222,9 +222,9 @@ export default function InHouse() {
                         {row.source === "OTA" ? row.channel || t("OTA") : t(row.source)}
                       </Badge>
                     </td>
-                    <td className="px-3 py-2.5 text-right">
+                    {/* <td className="px-3 py-2.5 text-right">
                       <Balance row={row} />
-                    </td>
+                    </td> */}
                     <td className="px-4 py-2.5" onClick={(e) => e.stopPropagation()}>
                       <div className="flex justify-end gap-1.5">
                         {tab === "arrivals" && date === today && (
