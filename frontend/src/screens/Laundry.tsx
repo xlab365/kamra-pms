@@ -38,8 +38,8 @@ const OPERATOR_ROLES = [
   "Administrator",
 ]
 const RATE_EDIT_ROLES = [
-  "Front Desk",
-  "Finance",
+  /* "Front Desk",
+  "Finance", */
   "Hotel Admin",
   "System Manager",
   "Administrator",
