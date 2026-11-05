@@ -13,7 +13,7 @@ import { t as translate, useUILanguage } from "../lib/i18n"
  * on the doctype), so the import button follows the same line. */
 
 const MENU_WRITE_ROLES = [
-  "Finance",
+ // "Finance",
   "Hotel Admin",
   "System Manager",
   "Administrator",
