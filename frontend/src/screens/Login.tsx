@@ -126,7 +126,7 @@ export default function Login(props: { onSuccess: () => void }) {
               spellCheck={false}
               value={usr}
               onChange={(e) => setUsr(e.target.value)}
-              placeholder={t("Administrator or you@hotel.com")}
+              placeholder={t(/** "Administrator or */ "you@hotel.com")}
             />
           </label>
           <label className="block">
