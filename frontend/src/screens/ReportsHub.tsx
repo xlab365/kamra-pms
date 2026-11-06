@@ -35,15 +35,15 @@ interface ReportLink {
 
 const MONEY_ROLES = ["Finance", "Hotel Admin", "System Manager", "Administrator"]
 // the report builder's own gate (custom_reports.py), not one app's
-const BUILDER_ROLES = [...MONEY_ROLES, "Front Desk", "Revenue Manager", "Night Auditor",
-  "Housekeeping", "Housekeeping Supervisor"]
+/* const BUILDER_ROLES = [...MONEY_ROLES, "Front Desk", "Revenue Manager", "Night Auditor",
+  "Housekeeping", "Housekeeping Supervisor"] */
 
 const SECTIONS: { title: string; items: ReportLink[] }[] = [
   {
     title: "Your reports",
     items: [
-      { to: "/reports/packs", label: "Department packs", blurb: "Front Office, Housekeeping, F&B and Hotel Manager, each on one page, emailed weekly.", icon: ClipboardCheck, roles: BUILDER_ROLES },
-      { to: "/reports/custom", label: "Custom reports", blurb: "Build a report from arrivals, payments, POS and more; save it, share it, email it on a schedule.", icon: FileSpreadsheet, roles: BUILDER_ROLES },
+      { to: "/reports/packs", label: "Department packs", blurb: "Front Office, Housekeeping, F&B and Hotel Manager, each on one page, emailed weekly.", icon: ClipboardCheck, roles: MONEY_ROLES },
+      { to: "/reports/custom", label: "Custom reports", blurb: "Build a report from arrivals, payments, POS and more; save it, share it, email it on a schedule.", icon: FileSpreadsheet, roles: MONEY_ROLES },
     ],
   },
   {
