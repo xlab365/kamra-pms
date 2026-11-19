@@ -267,14 +267,14 @@ function InHouseTable({
                   {t("Leaves {when}", { when: relDay(row.check_out_date, t, today) })}
                 </span>
               </span>
-              {due > 0 ? (
+             {/* {due > 0 ? (
                 <span className="shrink-0 tabular-nums text-sm text-amber-700">
                   {cur()}
                   {inr0(due)} {t("Due")}
                 </span>
               ) : (
                 <span className="shrink-0 tabular-nums text-sm text-zinc-400">{cur()}0</span>
-              )}
+              )} */}
             </button>
           </li>
         )
@@ -287,14 +287,14 @@ function InHouseTable({
             <th className="pb-2 ps-1 font-medium">{t("Guest")}</th>
             <th className="pb-2 font-medium">{t("Room")}</th>
             <th className="pb-2 font-medium">{t("Source")}</th>
-            <th className="pb-2 font-medium">{t("Balance")}</th>
+            {/* <th className="pb-2 font-medium">{t("Balance")}</th> */}
             <th className="pb-2 font-medium">{t("Stay")}</th>
             <th className="pb-2 pe-1 text-end font-medium">{t("Check-out")}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-zinc-100">
           {rows.map((row) => {
-            const due = Number(row.balance_due ?? 0)
+           // const due = Number(row.balance_due ?? 0)
             return (
               <tr
                 key={row.name}
@@ -315,7 +315,7 @@ function InHouseTable({
                 <td className="py-2.5">
                   <SourceBadge row={row} />
                 </td>
-                <td className="py-2.5">
+                {/*<td className="py-2.5">
                   {due > 0 ? (
                     <span className="inline-flex items-center gap-1.5 tabular-nums text-zinc-700">
                       {cur()}
@@ -325,7 +325,7 @@ function InHouseTable({
                   ) : (
                     <span className="tabular-nums text-zinc-400">{cur()}0</span>
                   )}
-                </td>
+                </td> */}
                 <td className="py-2.5 text-zinc-500">
                   {t("{n} night{s}", { n: row.nights, s: row.nights === 1 ? "" : "s" })} ·{" "}
                   {t("{n} adult{s}", { n: row.adults, s: row.adults === 1 ? "" : "s" })}
@@ -608,13 +608,13 @@ export default function Today() {
     )
   }
   // the old Front Desk dashboard's money row, folded into Today
-  const outstanding = Number(kpi?.finance?.outstanding ?? 0)
+  // const outstanding = Number(kpi?.finance?.outstanding ?? 0)
   const moneyTiles: { label: string; value: string; to: string; tone?: string }[] = [
-    { label: t("Collected today"), value: `${cur()}${inr0(Number(kpi?.collections_today ?? 0))}`, to: "/cashier/board" },
-    { label: t("Outstanding"), value: `${cur()}${inr0(outstanding)}`, to: "/ledgers", tone: outstanding ? "text-amber-700" : undefined },
+    // { label: t("Collected today"), value: `${cur()}${inr0(Number(kpi?.collections_today ?? 0))}`, to: "/cashier/board" },
+    // { label: t("Outstanding"), value: `${cur()}${inr0(outstanding)}`, to: "/ledgers", tone: outstanding ? "text-amber-700" : undefined },
     { label: t("Open folios"), value: String(kpi?.finance?.open_folios ?? 0), to: "/billing" },
-    { label: t("ADR, month to date"), value: `${cur()}${inr0(Number(kpi?.statistics?.adr ?? 0))}`, to: "/dashboard" },
-    { label: t("RevPAR, month to date"), value: `${cur()}${inr0(Number(kpi?.statistics?.revpar ?? 0))}`, to: "/dashboard" },
+    // { label: t("ADR, month to date"), value: `${cur()}${inr0(Number(kpi?.statistics?.adr ?? 0))}`, to: "/dashboard" },
+    // { label: t("RevPAR, month to date"), value: `${cur()}${inr0(Number(kpi?.statistics?.revpar ?? 0))}`, to: "/dashboard" },
     { label: t("Occupancy, month to date"), value: `${kpi?.statistics?.mtd_occupancy_pct ?? 0}%`, to: "/reports/flash" },
   ]
   const hkRoom = kpi?.housekeeping?.room_status ?? {}
@@ -679,7 +679,7 @@ export default function Today() {
             total: roomsN,
           })}
         />
-        <StatCard
+        {/* <StatCard
           icon={<Wallet className="size-4" />}
           label={t("Revenue")}
           value={`${cur()}${inr0(revenue)}`}
@@ -696,7 +696,7 @@ export default function Today() {
           }
           spark={mkTrend(revenue)}
           to="/dashboard"
-        />
+        /> */}
         <StatCard
           icon={<ListChecks className="size-4" />}
           label={t("Open tasks")}
