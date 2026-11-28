@@ -71,7 +71,7 @@ jobs:
           cat > apps.json <<EOF
           [
             {"url": "https://github.com/frappe/payments", "branch": "develop"},
-            {"url": "https://github.com/Kamra-PMS/kamra-pms", "branch": "develop"}
+            {"url": "https://github.com/xlab365/kamra-pms", "branch": "develop"}
           ]
           EOF
 
