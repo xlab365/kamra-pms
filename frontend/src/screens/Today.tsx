@@ -4,7 +4,7 @@ import {
   LogIn,
   LogOut,
   Users,
-  Wallet,
+  // Wallet,
   ListChecks,
   PieChart,
   SlidersHorizontal,
@@ -250,7 +250,7 @@ function InHouseTable({
     {/* phones: one card per guest, nothing to scroll sideways */}
     <ul className="divide-y divide-zinc-100 sm:hidden">
       {rows.map((row) => {
-        const due = Number(row.balance_due ?? 0)
+       // const due = Number(row.balance_due ?? 0)
         return (
           <li key={row.name}>
             <button
@@ -438,10 +438,10 @@ export default function Today() {
   const departuresN = snap?.departures.length ?? 0
   const inhouseN = snap?.in_house.length ?? 0
   const roomsN = snap?.rooms.length ?? 0
-  const revenue = Number(kpi?.revenue_today ?? 0)
+  // const revenue = Number(kpi?.revenue_today ?? 0)
   // Today's RevPAR (room revenue / rooms). MTD lives on statistics.revpar.
-  const revpar = Number(kpi?.revpar ?? kpi?.statistics?.revpar ?? 0)
-  const roomRevenueToday = Number(kpi?.room_revenue_today ?? 0)
+  // const revpar = Number(kpi?.revpar ?? kpi?.statistics?.revpar ?? 0)
+  // const roomRevenueToday = Number(kpi?.room_revenue_today ?? 0)
   const tasksN = Number(kpi?.housekeeping?.open_tasks ?? 0)
   const overdueN = Number(kpi?.housekeeping?.overdue_tasks ?? 0)
   const allRooms = snap?.rooms ?? []
