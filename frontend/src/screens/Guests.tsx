@@ -36,7 +36,7 @@ const COLUMNS = [
   { id: "bookings", label: "Bookings", csv: (g: GuestRow) => g.bookings },
   { id: "stays", label: "Stays", csv: (g: GuestRow) => g.stays },
   { id: "nights", label: "Nights", csv: (g: GuestRow) => g.nights },
-  // { id: "lifetime_value", label: "Lifetime value", csv: (g: GuestRow) => g.lifetime_value },
+  { id: "lifetime_value", label: "Lifetime value", csv: (g: GuestRow) => g.lifetime_value },
   { id: "last_stay", label: "Last stay", csv: (g: GuestRow) => g.last_stay ?? "" },
 ] as const
 type ColId = (typeof COLUMNS)[number]["id"]
@@ -176,7 +176,7 @@ export default function Guests() {
               <tr className="border-b border-zinc-200 text-left text-xs font-medium uppercase tracking-wider text-zinc-500">
                 {shown.map((c) => (
                    <th key={c.id} className="py-2 pr-4">
-                    {/* {c.id === "lifetime_value" ? t("Lifetime {cur}", { cur: cur() }) : t(c.label)} */}
+                     {c.id === "lifetime_value" ? t("Lifetime {cur}", { cur: cur() }) : t(c.label)}
                   </th>
                 ))}
               </tr>
@@ -204,9 +204,9 @@ export default function Guests() {
                   {on("bookings") && <td className="py-2.5 pr-4">{g.bookings}</td>}
                   {on("stays") && <td className="py-2.5 pr-4">{g.stays}</td>}
                   {on("nights") && <td className="py-2.5 pr-4">{g.nights}</td>}
-                  {/*  {on("lifetime_value") && <td className="py-2.5 pr-4 font-medium"> 
+                  {on("lifetime_value") && <td className="py-2.5 pr-4 font-medium"> 
                     {cur()}{inr(g.lifetime_value)} 
-                  </td>} */}
+                  </td>}
                   {on("last_stay") && <td className="py-2.5 pr-4 text-zinc-500">
                     {g.last_stay ? (
                       g.last_stay
