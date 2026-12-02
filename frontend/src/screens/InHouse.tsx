@@ -33,22 +33,22 @@ const shift = (day: string, n: number) => {
   d.setDate(d.getDate() + n)
   return iso(d)
 }
-const money = (n: number) =>
-  `${cur()}${Number(n || 0).toLocaleString(moneyLocale(), { maximumFractionDigits: 0 })}`
+/** const money = (n: number) =>
+  `${cur()}${Number(n || 0).toLocaleString(moneyLocale(), { maximumFractionDigits: 0 })}` */
 const short = (d: string) =>
   new Date(d + "T00:00:00").toLocaleDateString(uiDateLocale(undefined), {
     day: "numeric",
     month: "short",
   })
 
-function Balance({ row }: { row: ReservationRow }) {
+/** function Balance({ row }: { row: ReservationRow }) {
   const { t } = useT()
   const due = Number(row.balance_due ?? 0)
   const paid = Number(row.paid_total ?? 0)
   if (due <= 0 && paid > 0) return <Badge tone="green">{t("Paid")}</Badge>
   if (due > 0) return <span className="font-medium tabular-nums text-amber-700">{money(due)}</span>
   return <span className="text-zinc-400">-</span>
-}
+} */
 
 export default function InHouse() {
   const { t } = useT()
