@@ -46,9 +46,11 @@ const SIDEBAR: { text: ReturnType<typeof L>; collapsed?: boolean; items: [Return
     items: [
       [L("Introduction", "Introducción", "مقدمة"), ""],
       [L("Why Kamra", "Por qué Kamra", "لماذا Kamra"), "why-kamra"],
+      [L("Kamra is Apache-2.0", "Kamra es Apache-2.0", "Kamra برخصة Apache-2.0"), "apache-2.0"],
       [L("How Kamra works", "Cómo funciona Kamra", "كيف يعمل Kamra"), "how-it-works"],
       [L("Features at a glance", "Funciones de un vistazo", "الميزات بنظرة سريعة"), "features"],
       [L("What's new", "Novedades", "الجديد"), "releases"],
+      [L("Video course", "Curso en video", "دورة الفيديو"), "video-course"],
       [L("Try the live demo", "Pruebe la demo", "جرّب العرض الحي"), "demo"],
       [L("Quickstart (Docker)", "Inicio rápido (Docker)", "البدء السريع (Docker)"), "quickstart"],
       [L("Go-live checklist", "Lista para la puesta en marcha", "قائمة بدء التشغيل"), "go-live"],
@@ -62,16 +64,20 @@ const SIDEBAR: { text: ReturnType<typeof L>; collapsed?: boolean; items: [Return
       [L("Front desk", "Recepción", "مكتب الاستقبال"), "front-desk"],
       [L("Reservations", "Reservas", "الحجوزات"), "reservations"],
       [L("Billing & cashier", "Facturación y caja", "الفوترة والصندوق"), "billing"],
+      [L("Books: suppliers, cash, P&L", "Libros: proveedores, caja, resultados", "الدفاتر: الموردون والنقد والأرباح"), "books"],
       [L("Night audit", "Auditoría nocturna", "التدقيق الليلي"), "night-audit"],
       [L("Reports & dashboards", "Informes y paneles", "التقارير ولوحات المعلومات"), "reports"],
-      [L("Rooms", "Habitaciones", "الغرف"), "rooms"],
+      [L("Room Board", "Panel de habitaciones", "لوحة الغرف"), "rooms"],
+      [L("Unit owners", "Propietarios de unidades", "ملاك الوحدات"), "unit-owners"],
       [L("Housekeeping", "Limpieza", "التدبير المنزلي"), "housekeeping"],
       [L("Guest requests", "Solicitudes de huéspedes", "طلبات النزلاء"), "operations"],
       [L("F&B: POS & kitchen", "Alimentos y bebidas: POS y cocina", "الأغذية والمشروبات: نقطة البيع والمطبخ"), "fnb"],
       [L("Banquets & groups", "Banquetes y grupos", "الحفلات والمجموعات"), "banquets"],
+      [L("Recreation: gym, pool, spa", "Recreación: gimnasio, piscina, spa", "الترفيه: النادي الرياضي والمسبح والسبا"), "recreation"],
       [L("Revenue & rates", "Ingresos y tarifas", "الإيرادات والأسعار"), "revenue"],
       [L("Booking engine", "Motor de reservas", "محرك الحجز"), "booking-engine"],
       [L("Settings & staff", "Configuración y personal", "الإعدادات والموظفون"), "settings"],
+      [L("Roles and access", "Roles y acceso", "الأدوار والوصول"), "roles-and-access"],
     ],
   },
   {
@@ -79,6 +85,7 @@ const SIDEBAR: { text: ReturnType<typeof L>; collapsed?: boolean; items: [Return
     items: [
       [L("All integrations", "Todas las integraciones", "كل التكاملات"), "integrations"],
       [L("Country setup & e-invoicing", "Configuración por país y factura electrónica", "إعداد الدولة والفوترة الإلكترونية"), "country-setup"],
+      [L("Write a country pack", "Escribir un country pack", "كتابة حزمة دولة"), "write-a-country-pack"],
       [L("WhatsApp on your number", "WhatsApp en su número", "WhatsApp على رقمك"), "whatsapp"],
       [L("Channel manager (OTA sync)", "Channel manager (sincronización OTA)", "مدير القنوات (مزامنة OTA)"), "channel-manager"],
       [L("Connect your AI (MCP)", "Conecte su IA (MCP)", "اربط الذكاء الاصطناعي (MCP)"), "ai-and-mcp"],
@@ -95,9 +102,11 @@ const SIDEBAR: { text: ReturnType<typeof L>; collapsed?: boolean; items: [Return
       [L("AWS", "AWS", "AWS"), "self-hosting/aws"],
       [L("AWS / Azure / GCP marketplaces", "Marketplaces de AWS / Azure / GCP", "أسواق AWS / Azure / GCP"), "self-hosting/marketplace/hyperscalers"],
       [L("Install with bench", "Instalar con bench", "التثبيت باستخدام bench"), "self-hosting/bench"],
+      [L("A box at the hotel (offline)", "Un equipo en el hotel (sin conexión)", "جهاز في الفندق (دون اتصال)"), "self-hosting/hotel-box"],
       [L("Frappe Cloud marketplace", "Marketplace de Frappe Cloud", "سوق Frappe Cloud"), "self-hosting/frappe-cloud"],
       [L("ERPNext & Frappe HR", "ERPNext y Frappe HR", "ERPNext و Frappe HR"), "self-hosting/erpnext-hr"],
       [L("Email (SMTP) setup", "Configurar el correo (SMTP)", "إعداد البريد (SMTP)"), "self-hosting/email"],
+      [L("Usage reporting", "Informe de uso", "تقارير الاستخدام"), "self-hosting/usage-reporting"],
     ],
   },
   {
@@ -108,6 +117,8 @@ const SIDEBAR: { text: ReturnType<typeof L>; collapsed?: boolean; items: [Return
       [L("Shortcuts hub", "Accesos directos", "مركز الاختصارات"), "developers"],
       [L("REST API basics", "Conceptos básicos de la API REST", "أساسيات REST API"), "api"],
       [L("REST API reference", "Referencia de la API REST", "مرجع REST API"), "api-reference"],
+      [L("Connected apps (service accounts)", "Apps conectadas (cuentas de servicio)", "التطبيقات المتصلة (حسابات الخدمة)"), "connected-apps"],
+      [L("API stability", "Estabilidad de la API", "استقرار الواجهة البرمجية"), "api-stability"],
     ],
   },
   {
@@ -171,8 +182,8 @@ const themeWords = (lang: Exclude<Lang, "en">) => {
     langMenuLabel: es ? "Idioma" : "اللغة",
     footer: {
       message: es
-        ? `Código abierto (AGPL-3.0) · documentación de Kamra v${docCurrent} · todas las funciones incluidas, siempre.`
-        : `مفتوح المصدر (AGPL-3.0) · توثيق Kamra الإصدار ${docCurrent} · كل الميزات مشمولة دائماً.`,
+        ? `Código abierto (Apache-2.0) · documentación de Kamra v${docCurrent} · todas las funciones incluidas, siempre.`
+        : `مفتوح المصدر (Apache-2.0) · توثيق Kamra الإصدار ${docCurrent} · كل الميزات مشمولة دائماً.`,
       copyright: "Kamra PMS · hello@kamrapms.com",
     },
   }
@@ -185,6 +196,13 @@ export default defineConfig({
   base,
   outDir,
   cleanUrls: true,
+  // /docs/sitemap.xml: robots.txt and the site sitemap index point at it
+  sitemap: { hostname: "https://kamrapms.com/docs/" },
+  // Archived /docs/vX.Y.Z/ builds point at the latest page, so they never compete with it.
+  transformHead: ({ page }) => {
+    const path = page.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "")
+    return [["link", { rel: "canonical", href: `https://kamrapms.com/docs/${path}` }]]
+  },
   // the writing guide for contributors is not a published page
   srcExclude: ["STYLE.md", "README.md", "archives/**"],
   // local bench URLs in install guides are examples, not site pages
@@ -198,7 +216,12 @@ export default defineConfig({
     es: { label: "Español", lang: "es", link: "/es/", themeConfig: themeWords("es") },
     ar: { label: "العربية", lang: "ar", dir: "rtl", link: "/ar/", themeConfig: themeWords("ar") },
   },
-  head: [["link", { rel: "icon", type: "image/svg+xml", href: `${base}kamra-mark.svg` }]],
+  head: [
+    ["link", { rel: "icon", type: "image/svg+xml", href: `${base}kamra-mark.svg` }],
+    // Ask Kamra: the same drawer as the website, served from kamrapms.com/ask
+    ["link", { rel: "stylesheet", href: "/ask/widget.css?v=6" }],
+    ["script", { src: "/ask/widget.js?v=6", defer: "", "data-mode": "drawer", "data-endpoint": "/ask" }],
+  ],
   themeConfig: {
     logo: {
       light: "/kamra-horizontal.svg",
@@ -231,7 +254,7 @@ export default defineConfig({
       { icon: "github", link: "https://github.com/Kamra-PMS/kamra-pms" },
     ],
     footer: {
-      message: `Open source (AGPL-3.0) · docs for Kamra v${docCurrent} · every feature included, always.`,
+      message: `Open source (Apache-2.0) · docs for Kamra v${docCurrent} · every feature included, always.`,
       copyright: "Kamra PMS · hello@kamrapms.com",
     },
     // consumed by the version switcher / outdated banner (custom theme fields)
@@ -239,6 +262,7 @@ export default defineConfig({
       docVersions: versionsFile.versions,
       docLatest: versionsFile.latest,
       docCurrent,
+      docTranslated: [...TRANSLATED],
     } as Record<string, unknown>),
   },
 })
