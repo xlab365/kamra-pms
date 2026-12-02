@@ -1,6 +1,6 @@
 # Contributing to Kamra PMS
 
-Kamra is AGPL-3.0 and welcomes contributions — code, country packs, docs, bug
+Kamra is Apache-2.0 and welcomes contributions: code, country packs, docs, bug
 reports. This file covers the mechanics; see [`README.md`](README.md) for
 install/quickstart and [`docs/`](docs/) for architecture.
 
@@ -163,6 +163,9 @@ The full interface is in the docstring of `kamra/localization/__init__.py`.
 `thailand.py` is the smallest pack to copy. `india/` shows integrations;
 `saudi.py` shows e-invoicing hooks. Add an eval check for the new pack's
 tax and invoice labels.
+
+For a step-by-step walkthrough, see
+[Write a country pack](https://kamrapms.com/docs/write-a-country-pack).
 
 ## Credit
 
