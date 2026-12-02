@@ -175,9 +175,9 @@ export default function Guests() {
             <thead>
               <tr className="border-b border-zinc-200 text-left text-xs font-medium uppercase tracking-wider text-zinc-500">
                 {shown.map((c) => (
-                  /* <th key={c.id} className="py-2 pr-4">
-                    {c.id === "lifetime_value" ? t("Lifetime {cur}", { cur: cur() }) : t(c.label)}
-                  </th> */
+                   <th key={c.id} className="py-2 pr-4">
+                    {/* {c.id === "lifetime_value" ? t("Lifetime {cur}", { cur: cur() }) : t(c.label)} */}
+                  </th>
                 ))}
               </tr>
             </thead>
