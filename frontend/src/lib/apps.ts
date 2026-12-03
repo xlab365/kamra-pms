@@ -119,7 +119,7 @@ export const APPS: AppDef[] = [
         keywords: ["AI", "Assistant", "Copilot", "Ask"], roles: ["Hotel Admin", "System Manager", "Administrator"] }, 
       { to: "/in-house", label: "In House", icon: BedDouble,
         keywords: ["Arrivals", "Departures", "In-house guests", "Who is in", "Due out"] },
-      { to: "/reservations", label: "Reservations", icon: ClipboardList },
+      { to: "/reservations", label: "Reservations", icon: ClipboardList, roles: ["Hotel Admin", "System Manager", "Administrator", "Finance"] },
       { to: "/tape", label: "Tape Chart", icon: LayoutGrid },
       { to: "/room-board", label: "Rooms", icon: DoorOpen,
         keywords: ["Room board", "Room status", "Out of order", "Room history"] },
