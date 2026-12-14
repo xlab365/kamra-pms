@@ -11,7 +11,7 @@ import CheckOutDialog from "../components/CheckOutDialog"
 import type { ShellContext } from "../AppShell"
 import { cn } from "../lib/utils"
 import { shiftDate } from "../lib/stay"
-import { cur, fmtAmount } from "../lib/money"
+// import { cur, fmtAmount } from "../lib/money"
 import { serverError } from "../lib/resource"
 import { useT, t as translate, uiDateLocale } from "../lib/i18n"
 
@@ -31,22 +31,22 @@ const iso = (d: Date) => {
 }
 // "" for a bad ?date= in the URL rather than an Invalid Date crash
 const shift = shiftDate
-const money = (n: number) =>
-  `${cur()}${fmtAmount(n || 0)}`
+/* const money = (n: number) =>
+  `${cur()}${fmtAmount(n || 0)}` */
 const short = (d: string) =>
   new Date(d + "T00:00:00").toLocaleDateString(uiDateLocale(undefined), {
     day: "numeric",
     month: "short",
   })
 
-function Balance({ row }: { row: ReservationRow }) {
+/* function Balance({ row }: { row: ReservationRow }) {
   const { t } = useT()
   const due = Number(row.balance_due ?? 0)
   const paid = Number(row.paid_total ?? 0)
   if (due <= 0 && paid > 0) return <Badge tone="green">{t("Paid")}</Badge>
   if (due > 0) return <span className="font-medium tabular-nums text-amber-700">{money(due)}</span>
   return <span className="text-zinc-400">-</span>
-}
+} */
 
 export default function InHouse() {
   const { t, tn } = useT()
@@ -212,7 +212,7 @@ export default function InHouse() {
                   <th className="px-3 py-2.5">{t("Room")}</th>
                   <th className="hidden px-3 py-2.5 sm:table-cell">{t("Stay")}</th>
                   <th className="hidden px-3 py-2.5 md:table-cell">{t("Source")}</th>
-                  <th className="px-3 py-2.5 text-right">{t("Due")}</th>
+                  {/* <th className="px-3 py-2.5 text-right">{t("Due")}</th> */}
                   <th className="px-4 py-2.5 text-right">{t("Actions")}</th>
                 </tr>
               </thead>
@@ -248,9 +248,9 @@ export default function InHouse() {
                         {row.source === "OTA" ? row.channel || t("OTA") : t(row.source)}
                       </Badge>
                     </td>
-                    <td className="px-3 py-2.5 text-right">
+                    {/* <td className="px-3 py-2.5 text-right">
                       <Balance row={row} />
-                    </td>
+                    </td> */}
                     <td className="px-4 py-2.5" onClick={(e) => e.stopPropagation()}>
                       <div className="flex justify-end gap-1.5">
                         {tab === "arrivals" && date === today && (
