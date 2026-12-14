@@ -39,27 +39,27 @@ interface ReportLink {
 
 const MONEY_ROLES = ["Finance", "Hotel Admin", "System Manager", "Administrator"]
 // the report builder's own gate (custom_reports.py), not one app's
-const BUILDER_ROLES = [...MONEY_ROLES, "Front Desk", "Revenue Manager", "Night Auditor",
-  "Housekeeping", "Housekeeping Supervisor", "F&B Manager"]
+/* const BUILDER_ROLES = [...MONEY_ROLES, "Front Desk", "Revenue Manager", "Night Auditor",
+  "Housekeeping", "Housekeeping Supervisor", "F&B Manager"] */
 
 // who sees the hotel's figures (kamra.dashboards.owner_snapshot)
-const FIGURE_ROLES = [...MONEY_ROLES, "Revenue Manager", "Night Auditor"]
+// const FIGURE_ROLES = [...MONEY_ROLES, "Revenue Manager", "Night Auditor"]
 
 const SECTIONS: { title: string; items: ReportLink[] }[] = [
   {
     title: "Your reports",
     items: [
-      { to: "/reports/packs", label: "Department packs", blurb: "Front Office, Housekeeping, F&B, Engineering, Laundry and Hotel Manager — one page each, with week-over-week comparison, emailed weekly.", icon: ClipboardCheck, roles: BUILDER_ROLES },
-      { to: "/reports/custom", label: "Custom reports", blurb: "Build a report from arrivals, payments, POS and more; save it, share it, email it on a schedule.", icon: FileSpreadsheet, roles: BUILDER_ROLES },
+      { to: "/reports/packs", label: "Department packs", blurb: "Front Office, Housekeeping, F&B, Engineering, Laundry and Hotel Manager — one page each, with week-over-week comparison, emailed weekly.", icon: ClipboardCheck, roles: MONEY_ROLES },
+      { to: "/reports/custom", label: "Custom reports", blurb: "Build a report from arrivals, payments, POS and more; save it, share it, email it on a schedule.", icon: FileSpreadsheet, roles: MONEY_ROLES },
     ],
   },
   {
     title: "Daily",
     items: [
       { to: "/owner", label: "Owner view", blurb: "Today, yesterday or the month on your phone: revenue, occupancy, money owed, the next 7 days and the last night audits.", icon: Smartphone,
-        perm: ["Property", "view_flash"], roles: FIGURE_ROLES },
+        perm: ["Property", "view_flash"], roles: MONEY_ROLES },
       { to: "/reports/flash", label: "Manager flash", blurb: "Occupancy, ADR, RevPAR, revenue and collections for a day, with the month to date.", icon: ChartLine, app: "finance",
-        perm: ["Property", "view_flash"], roles: FIGURE_ROLES },
+        perm: ["Property", "view_flash"], roles: MONEY_ROLES },
       { to: "/end-of-day", label: "Night audit history", blurb: "Each closed business date and its audit pack.", icon: MoonStar, app: "finance" },
       { to: "/cashier/shift-report", label: "Shift report", blurb: "What each till took, by payment mode.", icon: ScrollText, app: "finance" },
     ],
