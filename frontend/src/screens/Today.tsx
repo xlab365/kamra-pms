@@ -485,7 +485,7 @@ function InHouseTable({
     {/* phones: one card per guest, nothing to scroll sideways */}
     <ul className="divide-y divide-zinc-100 sm:hidden">
       {rows.map((row) => {
-        const due = Number(row.balance_due ?? 0)
+        // const due = Number(row.balance_due ?? 0)
         return (
           <li key={row.name}>
             <button
@@ -502,14 +502,14 @@ function InHouseTable({
                   {t("Leaves {when}", { when: relDay(row.check_out_date, t, today) })}
                 </span>
               </span>
-              {due > 0 ? (
+              {/* {due > 0 ? (
                 <span className="shrink-0 tabular-nums text-sm text-amber-700">
                   {cur()}
                   {inr0(due)} {t("Due")}
                 </span>
               ) : (
                 <span className="shrink-0 tabular-nums text-sm text-zinc-400">{cur()}0</span>
-              )}
+              )} */}
             </button>
           </li>
         )
@@ -522,14 +522,14 @@ function InHouseTable({
             <th className="pb-2 ps-1 font-medium">{t("Guest")}</th>
             <th className="pb-2 font-medium">{t("Room")}</th>
             <th className="pb-2 font-medium">{t("Source")}</th>
-            <th className="pb-2 font-medium">{t("Balance")}</th>
+            {/* <th className="pb-2 font-medium">{t("Balance")}</th> */}
             <th className="pb-2 font-medium">{t("Stay")}</th>
             <th className="pb-2 pe-1 text-end font-medium">{t("Check-out")}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-zinc-100">
           {rows.map((row) => {
-            const due = Number(row.balance_due ?? 0)
+            // const due = Number(row.balance_due ?? 0)
             return (
               <tr
                 key={row.name}
@@ -550,7 +550,7 @@ function InHouseTable({
                 <td className="py-2.5">
                   <SourceBadge row={row} />
                 </td>
-                <td className="py-2.5">
+                {/* <td className="py-2.5">
                   {due > 0 ? (
                     <span className="inline-flex items-center gap-1.5 tabular-nums text-zinc-700">
                       {cur()}
@@ -560,7 +560,7 @@ function InHouseTable({
                   ) : (
                     <span className="tabular-nums text-zinc-400">{cur()}0</span>
                   )}
-                </td>
+                </td> */}
                 <td className="py-2.5 text-zinc-500">
                   {tn(row.nights, "{n} night", "{n} nights")} ·{" "}
                   {tn(row.adults, "{n} adult", "{n} adults")}
