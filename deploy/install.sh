@@ -118,9 +118,9 @@ else
 fi
 KAMRA_PINNED="${KAMRA_TAG}"
 
-KAMRA_GIT_URL="${KAMRA_GIT_URL:-https://github.com/Kamra-PMS/kamra-pms}"
+KAMRA_GIT_URL="${KAMRA_GIT_URL:-https://github.com/xlab365/kamra-pms}"
 KAMRA_BRANCH_OVERRIDE="${KAMRA_BRANCH:-}"
-KAMRA_BRANCH="${KAMRA_BRANCH:-main}"
+KAMRA_BRANCH="${KAMRA_BRANCH:-develop}"
 KAMRA_APPS_JSON="${KAMRA_APPS_JSON:-}"
 FRAPPE_BRANCH="${FRAPPE_BRANCH:-version-16}"
 FRAPPE_PATH="${FRAPPE_PATH:-https://github.com/frappe/frappe}"
@@ -413,7 +413,7 @@ install_self() {
   if [ -n "$SELF" ] && [ "$SELF" != "$INSTALL_DIR/install.sh" ]; then
     cp "$SELF" "$INSTALL_DIR/install.sh" && chmod +x "$INSTALL_DIR/install.sh"
   elif [ ! -f "$INSTALL_DIR/install.sh" ]; then
-    curl -fsSL https://raw.githubusercontent.com/Kamra-PMS/kamra-pms/main/deploy/install.sh \
+    curl -fsSL https://github.com/xlab365/kamra-pms/develop/deploy/install.sh \
       -o "$INSTALL_DIR/install.sh" && chmod +x "$INSTALL_DIR/install.sh" || true
   fi
 }
