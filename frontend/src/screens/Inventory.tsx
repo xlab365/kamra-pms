@@ -86,7 +86,7 @@ interface LowRow {
   makes: string[]
 }
 
-const WRITE_ROLES = ["Finance", "F&B Manager", "Hotel Admin", "System Manager", "Administrator"]
+const WRITE_ROLES = [/* "Finance", "F&B Manager", */ "Hotel Admin", "System Manager", "Administrator"]
 const CANCEL_ROLES = ["Hotel Admin", "System Manager", "Administrator"]
 /** What was typed by hand can be taken back; kitchen and banquet usage cannot. */
 const CANCELLABLE = ["Received", "Count", "Wastage", "Production"]
