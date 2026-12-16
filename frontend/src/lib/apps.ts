@@ -143,7 +143,7 @@ export const APPS: AppDef[] = [
       { to: "/tape", label: "Tape Chart", icon: LayoutGrid, perm: ["Room", "view_tape"] },
       { to: "/room-board", label: "Room Board", icon: DoorOpen,
         keywords: ["Rooms", "Room status", "Out of order", "Room history"] },
-      { to: "/guests", label: "Guest History", icon: Users, perm: ["Guest", "handle_guests"],
+      { to: "/guests", label: "Guest History", icon: Users, /* perm: ["Guest", "handle_guests"], */
         keywords: ["Guests", "Guest profiles", "Past guests"], roles: ["Hotel Admin", "System Manager", "Administrator"] },
       { to: "/billing", label: "Billing", icon: Receipt,
         keywords: ["Folios", "Bills", "Invoices"], roles: ["Hotel Admin", "System Manager", "Administrator", "Finance"] },
