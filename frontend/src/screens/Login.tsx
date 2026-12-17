@@ -210,7 +210,7 @@ export default function Login(props: { onSuccess: () => void }) {
               spellCheck={false}
               value={usr}
               onChange={(e) => setUsr(e.target.value)}
-              placeholder={t("Administrator or you@hotel.com")}
+              placeholder={t( /* "Administrator or */ "you@hotel.com")}
               required
             />
           </label>
@@ -271,7 +271,7 @@ export default function Login(props: { onSuccess: () => void }) {
         )}
         {version && (
           <p className="mt-6 text-center text-[11px] text-[#6f7a71]">
-            Kamra PMS v{version}
+            Kamra PMS (modified) v{version}
           </p>
         )}
       </div>
