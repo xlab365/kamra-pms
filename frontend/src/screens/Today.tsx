@@ -993,7 +993,7 @@ export default function Today() {
           to={"/housekeeping"}
         />
       </div>
-      {kpi?.date && (
+      {kpi?.date && figures && (
         <div className="grid grid-cols-3 gap-3">
           <StatCard
             icon={<CalendarPlus className="size-4" />}
