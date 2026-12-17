@@ -3,17 +3,17 @@ import {
   ChevronDown,
   Globe,
   IndianRupee,
-  KeyRound,
+  // KeyRound,
   LayoutGrid,
-  LockKeyhole,
+  // LockKeyhole,
   LogOut,
   Menu,
   Moon,
   Plus,
   Search,
-  Settings as SettingsIcon,
+  // Settings as SettingsIcon,
   Sun,
-  UserRound,
+  // UserRound,
   X,
 } from "lucide-react"
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom"
@@ -128,9 +128,9 @@ function AccountMenu({
   onSignOut: () => void
 }) {
   const { t } = useT()
-  const navigate = useNavigate()
+  // const navigate = useNavigate()
   const [open, setOpen] = useState(false)
-  const { status: pinStatus, refresh: refreshPinStatus } = useCashierAuth()
+  const { /* status: pinStatus, */ refresh: refreshPinStatus } = useCashierAuth()
   const [settingPin, setSettingPin] = useState(false)
   const [dark, setDark] = useState(() =>
     document.documentElement.classList.contains("dark"),
@@ -153,10 +153,10 @@ function AccountMenu({
     }
   }, [open])
 
-  const go = (to: string) => {
+  /* const go = (to: string) => {
     setOpen(false)
     navigate(to)
-  }
+  } */
 
   const itemCls =
     "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-zinc-700 hover:bg-zinc-50"
@@ -208,7 +208,7 @@ function AccountMenu({
               <span className="text-[10px] text-zinc-400">{t("System")}</span>
             ) : null}
           </button>
-          <button
+          {/* <button
             type="button"
             role="menuitem"
             className={itemCls}
@@ -248,7 +248,7 @@ function AccountMenu({
               <LockKeyhole className="size-4 shrink-0 text-zinc-500" aria-hidden />
               {t("Set my cashier PIN")}
             </button>
-          )}
+          )} */}
           <div className="my-1 border-t border-zinc-100" />
           <button
             type="button"
@@ -669,9 +669,9 @@ export default function AppShell() {
       {build ? (
         <p
           className="px-2.5 pt-2 text-[11px] text-zinc-400"
-          title={t("The Kamra version this site is running")}
+          title={t("The Kamra (modified) version this site is running")}
         >
-          Kamra v{build}
+          Kamra (modified) v{build}
         </p>
       ) : null}
     </>
