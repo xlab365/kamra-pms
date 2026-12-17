@@ -483,13 +483,13 @@ export default function FolioView() {
   return (
     <div>
       <div className="mb-4 flex items-center justify-between print:hidden">
-        <Link
+        {/* <Link
           to="/billing"
           className="inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-800"
         >
           <ArrowLeft className="size-4" aria-hidden />
           {t("Billing")}
-        </Link>
+        </Link> */}
         <div className="flex gap-2">
           {siblings.length > 1 && (
             <div className="flex flex-wrap items-center gap-1 rounded-lg bg-zinc-100 p-1">
