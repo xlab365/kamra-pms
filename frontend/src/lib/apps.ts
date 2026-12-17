@@ -150,14 +150,14 @@ export const APPS: AppDef[] = [
       { to: "/end-of-day", label: "Night Audit", icon: MoonStar,
         keywords: EOD_KEYWORDS, roles: ["Hotel Admin", "System Manager", "Administrator", "Night Auditor"] },
       { to: "/calendar", label: "Calendar", icon: CalendarDays , perm: ["Room", "view_tape"] },
-      { to: "/crs", label: "Central Reservations", icon: Search , perm: ["Itinerary", "view_trips"], roles: ["Hotel Admin", "System Manager", "Administrator"] },
+      { to: "/crs", label: "Central Reservations", icon: Search , /* perm: ["Itinerary", "view_trips"], */ roles: ["Hotel Admin", "System Manager", "Administrator"] },
       { to: "/all-properties", label: "All properties", icon: Building2, perm: ["Unit Owner", "read"],
         roles: ["Hotel Admin", "System Manager", "Administrator"],
         keywords: ["Owner", "Portfolio", "Arrivals", "Reservations"] },
       { to: "/room-blocks", label: "Room Blocks", icon: Lock , perm: ["Room Block", "manage_blocks"] },
       { to: "/recreation", label: "Recreation", icon: Dumbbell,
         keywords: ["Gym", "Pool", "Spa", "Membership", "Walk-in"], roles: ["Hotel Admin", "System Manager", "Administrator"] },
-      { to: "/groups", label: "Group Booking", icon: Users, perm: ["Group Booking", "book_group"],
+      { to: "/groups", label: "Group Booking", icon: Users, /* perm: ["Group Booking", "book_group"], */
         keywords: ["Groups", "Group bookings", "Rooming list", "Blocks"], roles: ["Hotel Admin", "System Manager", "Administrator"] },
       { to: "/reports", label: "Reports", icon: ChartLine, roles: ["Hotel Admin", "System Manager", "Administrator"] },
       { to: "/settings/front-desk", label: "Settings", icon: SettingsIcon,
@@ -213,12 +213,12 @@ export const APPS: AppDef[] = [
     description: "Guest requests and ops workflows.",
     roles: [/** "Front Desk",*/ "Hotel Admin", "System Manager", "Administrator"],
     items: [
-      { to: "/tickets", label: "Guest Requests (Tickets)", icon: Ticket, keywords: ["tickets", "service ticket", "complaint", "sla", "request"] },
-      { to: "/whatsapp", label: "WhatsApp", icon: MessageCircle },
-      { to: "/channel-inbox", label: "Channel inbox", icon: Inbox, keywords: ["reviews", "OTA messages", "Booking.com messages", "Airbnb messages", "guest reviews"] },
+      { to: "/tickets", label: "Guest Requests (Tickets)", icon: Ticket, keywords: ["tickets", "service ticket", "complaint", "sla", "request"], roles: ["Hotel Admin", "System Manager", "Administrator"] },
+      { to: "/whatsapp", label: "WhatsApp", icon: MessageCircle, roles: ["Hotel Admin", "System Manager", "Administrator"] },
+      { to: "/channel-inbox", label: "Channel inbox", icon: Inbox, keywords: ["reviews", "OTA messages", "Booking.com messages", "Airbnb messages", "guest reviews"], roles: ["Hotel Admin", "System Manager", "Administrator"] },
       { to: "/channels", label: "Channels", icon: PhoneCall,
         roles: ["Hotel Admin", "System Manager", "Administrator"] },
-      { to: "/reports", label: "Reports", icon: ChartLine },
+      { to: "/reports", label: "Reports", icon: ChartLine, roles: ["Hotel Admin", "System Manager", "Administrator"] },
       { to: "/settings/operations", label: "Settings", icon: SettingsIcon,
         roles: ["Hotel Admin", "System Manager", "Administrator"] },
     ],
@@ -254,7 +254,7 @@ export const APPS: AppDef[] = [
     tint: APP_TILE,
     description:
       "Function prospecting, quotations and event orders - plus room blocks and pickup.",
-    roles: ["Front Desk", "Revenue Manager", "Hotel Admin", "System Manager", "Administrator", "Finance"],
+    roles: [/* "Front Desk", */ "Revenue Manager", "Hotel Admin", "System Manager", "Administrator", "Finance"],
     items: [
       { to: "/banquet", label: "Banquets", icon: CalendarRange, roles: ["Hotel Admin", "System Manager", "Administrator", "Finance"] },
       { to: "/banquet-month", label: "Month Availability", icon: CalendarRange },
@@ -328,7 +328,7 @@ export const APPS: AppDef[] = [
       { to: "/cashier/petty-cash", label: "Petty Cash", icon: Banknote, group: "Cashier", roles: ["Hotel Admin", "System Manager", "Administrator"] },
       { to: "/shifts", label: "Shift Handover", icon: Clock, group: "Cashier", roles: ["Hotel Admin", "System Manager", "Administrator"] },
       { to: "/cashier/fx", label: "Currency Desk", icon: Calculator, group: "Cashier",
-        perm: ["Exchange Rate", "use_currency_desk"], roles: ["Hotel Admin", "System Manager", "Administrator"] },
+        /* perm: ["Exchange Rate", "use_currency_desk"], */ roles: ["Hotel Admin", "System Manager", "Administrator"] },
       // Billing
       { to: "/end-of-day", label: "Night Audit", icon: MoonStar, group: "Billing",
         keywords: EOD_KEYWORDS, roles: ["Night Auditor", "Hotel Admin", "System Manager", "Administrator"] },
@@ -338,11 +338,11 @@ export const APPS: AppDef[] = [
       { to: "/billing", label: "Billing", icon: Receipt, group: "Billing", roles: ["Finance", "Hotel Admin", "System Manager", "Administrator"] },
       { to: "/folio-history", label: "Folio History", icon: History, group: "Billing", roles: ["Hotel Admin", "System Manager", "Administrator"] },
       { to: "/allowances", label: "Allowances to approve", icon: ListChecks, group: "Billing",
-        perm: ["Folio", "bill"],
+        /* perm: ["Folio", "bill"], */
         keywords: ["Allowance approval", "Write-off", "Manager approval"], roles: ["Hotel Admin", "System Manager", "Administrator"] },
       // Books
       { to: "/receivables", label: "Receivables", icon: Building2, group: "Books",
-        perm: ["City Ledger Account", "view_account"],
+        /* perm: ["City Ledger Account", "view_account"], */
         keywords: ["AR", "Accounts receivable", "City ledger", "Direct bill", "Company invoice"], roles: ["Hotel Admin", "System Manager", "Administrator"] },
       { to: "/ledgers", label: "Books check", icon: BookOpen, group: "Books",
         keywords: ["Ledgers", "Trial balance", "Journal", "Reconciliation"], roles: ["Hotel Admin", "System Manager", "Administrator"] },
