@@ -230,10 +230,10 @@ export const APPS: AppDef[] = [
     icon: UtensilsCrossed,
     tint: APP_TILE,
     description: "Restaurant POS, kitchen display, the menu and kitchen stock.",
-    roles: ["Front Desk", "Finance", "F&B Manager", "Hotel Admin", "System Manager", "Administrator"],
+    roles: [/* "Front Desk", "Finance", */ "F&B Manager", "Hotel Admin", "System Manager", "Administrator"],
     items: [
       { to: "/pos", label: "Restaurant POS", icon: UtensilsCrossed },
-      { to: "/pos-dashboard", label: "F&B Dashboard", icon: TrendingUp, roles: ["Finance", "Hotel Admin", "System Manager", "Administrator"] },
+      { to: "/pos-dashboard", label: "F&B Dashboard", icon: TrendingUp, roles: [/* "Finance", */ "Hotel Admin", "System Manager", "Administrator"] },
       { to: "/kitchen", label: "Kitchen Display", icon: ConciergeBell },
       { to: "/menu-items", label: "Menu", icon: ClipboardList, roles: ["Hotel Admin", "System Manager", "Administrator"] },
       { to: "/ingredients", label: "Ingredients", icon: Boxes,
