@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useState } from "react"
-import { ArrowLeft, ArrowRightLeft, Download, Printer, Trash2, X } from "lucide-react"
+import { /* ArrowLeft, */ ArrowRightLeft, Download, Printer, Trash2, X } from "lucide-react"
 import { invoiceFileName, printAs } from "../lib/invoiceFile"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import { call, getCurrentProperty, newIdempotencyKey } from "../lib/api"
