@@ -596,9 +596,9 @@ export default function RegistrationCard() {
     <div className="mx-auto max-w-5xl">
       {/* action bar - never printed */}
       <div className="mb-4 flex flex-wrap items-center gap-3 print:hidden">
-        <Link to="/reservations" className="inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-800">
+        {/* <Link to="/reservations" className="inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-800">
           <ArrowLeft className="size-4" aria-hidden /> {t("Reservations")}
-        </Link>
+        </Link> */}
         <div className="flex min-w-0 items-center gap-2">
           <h1 className="truncate text-lg font-semibold text-zinc-900">{t("Registration card")}</h1>
           <span className="font-mono text-sm text-zinc-500">{r.name}</span>
