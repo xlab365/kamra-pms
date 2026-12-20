@@ -519,7 +519,7 @@ export function visibleApps(roles: string[], modules?: string[]): AppDef[] {
 }
 
 /** The Property permission type that opens an app: app_front_desk, ... */
-export const appPerm = (id: string) => `app_${id.replace(/-/g, "_")}`
+// export const appPerm = (id: string) => `app_${id.replace(/-/g, "_")}`
 
 /** Is this menu item for this user? Its permission, else its role list. */
 export function itemVisible(item: AppNavItem, roles: string[], can: Can = null): boolean {
