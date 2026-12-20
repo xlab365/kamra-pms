@@ -504,8 +504,7 @@ export default function AppShell() {
     return () => window.removeEventListener("kamra:modules-changed", load)
   }, [property])
 
-  // const apps = visibleApps(roles, modules, can)
-  const apps = visibleApps(roles, modules)
+  const apps = visibleApps(roles, modules, can)
   // the app the desk was last in, kept across reloads of a shared page
   const lastApp = useRef<string | undefined>(
     (() => {
