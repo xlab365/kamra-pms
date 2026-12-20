@@ -502,10 +502,18 @@ export function appForPath(pathname: string, among: AppDef[] = APPS, keep?: stri
  *  property must actually run it. Roles alone were never enough - Front
  *  Desk unlocks both F&B and Banquets, so a serviced-apartment operator
  *  had no way to not see them. */
-export function visibleApps(roles: string[], modules?: string[], can: Can = null): AppDef[] {
+/* export function visibleApps(roles: string[], modules?: string[], can: Can = null): AppDef[] {
   return APPS.filter(
     (a) =>
       hasPerm(can, roles, "Property", appPerm(a.id), a.roles) &&
+      (!modules?.length || modules.includes(a.id)),
+  )
+} */
+
+export function visibleApps(roles: string[], modules?: string[]): AppDef[] {
+  return APPS.filter(
+    (a) =>
+      a.roles.some((r) => roles.includes(r)) &&
       (!modules?.length || modules.includes(a.id)),
   )
 }
